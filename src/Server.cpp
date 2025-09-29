@@ -11,6 +11,13 @@ bool match_pattern(const std::string& input_line, const std::string& pattern) {
             }
         }
         return false;
+    }else if(pattern.length() == 2 && pattern == "\\w"){
+        for(char i : input_line){
+            if(isalnum(i) || i == '_'){
+                return true;
+            }
+        }
+        return false;
     }
     else {
         throw std::runtime_error("Unhandled pattern " + pattern);
