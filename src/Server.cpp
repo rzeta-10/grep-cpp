@@ -18,6 +18,16 @@ bool match_pattern(const std::string& input_line, const std::string& pattern) {
             }
         }
         return false;
+    }else if(pattern[0] == '[' && pattern[pattern.length() - 1] == ']' && pattern[1] == '_'){
+        for(char i : pattern){
+            if(!isalpha(i)) continue;
+            for(char j : input_line){
+                if(i==j){
+                    return false;
+                }
+            }
+        }
+        return true;
     }else if(pattern[0] == '[' && pattern[pattern.length() - 1] == ']'){
         for(char i : pattern){
             if(!isalpha(i)) continue;
