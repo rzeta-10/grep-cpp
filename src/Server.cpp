@@ -18,7 +18,7 @@ bool match_pattern(const std::string& input_line, const std::string& pattern) {
             }
         }
         return false;
-    }else if(pattern[0] == '[' && pattern[pattern.length() - 1] == ']' && pattern[1] == '_'){
+    }else if(pattern[0] == '[' && pattern[pattern.length() - 1] == ']' && pattern[1] == '^'){
         for(char i : pattern){
             if(!isalpha(i)) continue;
             for(char j : input_line){
