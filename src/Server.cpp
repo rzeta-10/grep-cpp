@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <set>
 
 bool match_pattern(const std::string& input_line, const std::string& pattern) {
     if (pattern.length() == 1) {
@@ -19,15 +20,25 @@ bool match_pattern(const std::string& input_line, const std::string& pattern) {
         }
         return false;
     }else if(pattern[0] == '[' && pattern[pattern.length() - 1] == ']' && pattern[1] == '^'){
+        std::set<char> pattern_set;
+        std::set<char> input_line_set;
+        std::set<char> set_diff;
+
         for(char i : pattern){
             if(!isalpha(i)) continue;
-            for(char j : input_line){
-                if(i==j){
-                    return false;
-                }
-            }
+            pattern_set.insert(i);
+            
         }
-        return true;
+        for(char i : input_line){
+            input_line_set.insert(i);
+            
+        }
+        std::set_difference(input_line_set.begin(), input_line_set.end(), pattern_set.begin(), pattern_set.end(), std::inserter(set_diff, set_diff.begin()));
+        if(set_diff.size()==0){
+            return false;
+        }else{
+            return true;
+        }
     }else if(pattern[0] == '[' && pattern[pattern.length() - 1] == ']'){
         for(char i : pattern){
             if(!isalpha(i)) continue;
