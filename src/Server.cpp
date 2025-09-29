@@ -7,10 +7,10 @@ bool match_pattern(const std::string& input_line, const std::string& pattern) {
     }else if(pattern.length() == 2){
         for(char i : input_line){
             if (isdigit(i)){
-                return 0;
+                return false;
             }
         }
-        return 1;
+        return true;
     }
     else {
         throw std::runtime_error("Unhandled pattern " + pattern);
