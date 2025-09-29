@@ -4,6 +4,13 @@
 bool match_pattern(const std::string& input_line, const std::string& pattern) {
     if (pattern.length() == 1) {
         return input_line.find(pattern) != std::string::npos;
+    }else if(pattern.length() == 2){
+        for(char i : input_line){
+            if (isdigit(i)){
+                return 0;
+            }
+        }
+        return 1;
     }
     else {
         throw std::runtime_error("Unhandled pattern " + pattern);
